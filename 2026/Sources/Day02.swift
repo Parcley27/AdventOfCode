@@ -57,11 +57,9 @@ struct Day02: AdventDay {
         func rankedDistances(for direction: Character) -> [Character] {
             let homeIndex: Int = patternList.firstIndex(of: direction)!
             
-            let nextPatternList: [Character] = Array(patternList.suffix(from: homeIndex).prefix(patternCount))
+            let nextPatternList: [Character] = Array(patternList.suffix(from: homeIndex + 1).prefix(patternCount - 1))
             
-            let _: [Character] = Array(nextPatternList.reversed())
-            
-            return nextPatternList
+            return [direction] + nextPatternList.reversed()
             
         }
         
@@ -72,7 +70,7 @@ struct Day02: AdventDay {
                 //print(attemptIndex)
                 
                 let attempt: Character = rankedTargets[attemptIndex]
-                //print(rankedTargets)
+//                print(rankedTargets)
                 
                 if directionsCopy.contains(attempt) {
                     let index: Int = directionsCopy.firstIndex(of: attempt)!
